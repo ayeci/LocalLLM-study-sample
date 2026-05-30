@@ -1,0 +1,34 @@
+もちろんです。以下に、Pythonで階乗を計算する非再帰的な関数と例外処理を入れたものを記載します：
+
+```python
+def factorial(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("引数は非負の整数でなければなりません")
+
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+# 使用例と例外処理
+try:
+    print(factorial(5))  # 120
+except ValueError as e:
+    print(e)
+```
+
+この関数では、以下の点に注意してください：
+
+1. **非負の整数チェック**：引数 `n` が非負の整数であることを確認しています。
+2. **例外処理**：もし引数が不適切であれば、`ValueError` を発生させます。
+
+この関数を使用して階乗を計算できます。例えば、`factorial(5)` の実行結果は `120` となります。
+
+total duration:       2.8387817s
+load duration:        47.0957ms
+prompt eval count:    935 token(s)
+prompt eval duration: 33.7481ms
+prompt eval rate:     27705.26 tokens/s
+eval count:           234 token(s)
+eval duration:        2.6550614s
+eval rate:            88.13 tokens/s

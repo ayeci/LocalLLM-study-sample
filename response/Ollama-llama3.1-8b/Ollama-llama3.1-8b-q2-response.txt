@@ -1,0 +1,69 @@
+階乗（ファクター）を計算する関数は以下のように記述できます。
+
+```python
+import math
+
+def fac(n):
+    """
+    n! を計算します。
+
+    Args:
+        n (int): 1 から n までの階乗を求めます。
+
+    Returns:
+        int: n! の値です。
+
+    Raises:
+        TypeError: n が整数でない場合。
+        ValueError: n が負またはゼロの場合。
+    """
+    if not isinstance(n, int):
+        raise TypeError("n は整数でなければなりません")
+    if n < 0 or n > math.inf:
+        raise ValueError("n は正の整数でなければなりません")
+
+    return math.factorial(n)
+```
+
+上記の関数は `math.factorial()` を使用していますが、これは再帰的な実装になっています。ただし、`math.factorial()` は再帰呼び出しを
+避けているため、再帰というよりはタイル積と呼ばれる手法を使用していることになります。
+
+以下に別の実装例があります。この場合、階乗は逐次積として計算されます。これにより、再帰が必要なくなります。
+
+```python
+def fac(n):
+    """
+    n! を計算します。
+
+    Args:
+        n (int): 1 から n までの階乗を求めます。
+
+    Returns:
+        int: n! の値です。
+
+    Raises:
+        TypeError: n が整数でない場合。
+        ValueError: n が負またはゼロの場合。
+    """
+    if not isinstance(n, int):
+        raise TypeError("n は整数でなければなりません")
+    if n < 0 or n > math.inf:
+        raise ValueError("n は正の整数でなければなりません")
+
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+
+    return result
+```
+
+この実装では、`fac(n)` は `n` から `1` までの数値を逐次乗算して階乗を計算します。これにより、再帰呼び出しが必要なくなります。
+
+total duration:       5.7336167s
+load duration:        58.075ms
+prompt eval count:    270 token(s)
+prompt eval duration: 34.0106ms
+prompt eval rate:     7938.70 tokens/s
+eval count:           467 token(s)
+eval duration:        5.4770342s
+eval rate:            85.27 tokens/s

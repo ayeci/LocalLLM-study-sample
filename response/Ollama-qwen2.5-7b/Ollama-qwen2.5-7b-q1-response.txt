@@ -1,0 +1,12 @@
+こんにちは！私はQwenと申します。 Alibaba Cloudによって開発された人工知能アシスタントです。自然言語処理や機械学習の知識に優れてお
+り、多様な質問に答えることができます。テクノロジーを通じて人々の生活をより豊かで便利なものにすることを目指しています。幅広い分野
+での情報提供や問題解決支援ができるよう努めております。よろしくお願いします！
+
+total duration:       1.3084039s
+load duration:        47.0203ms
+prompt eval count:    799 token(s)
+prompt eval duration: 36.1919ms
+prompt eval rate:     22076.76 tokens/s
+eval count:           103 token(s)
+eval duration:        1.1722866s
+eval rate:            87.86 tokens/s

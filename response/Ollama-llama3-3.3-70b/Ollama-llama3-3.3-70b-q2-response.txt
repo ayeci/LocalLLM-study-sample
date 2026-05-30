@@ -1,0 +1,47 @@
+```python
+def factorial(n):
+    """
+    階乗を計算します。
+
+    Parameters:
+    n (int): 階乗を計算したい数値
+
+    Returns:
+    int: 階乗の結果
+
+    Raises:
+    ValueError: nが負の場合、またはnが整数でない場合
+    """
+
+    # 入力が整数かどうかのチェック
+    if not isinstance(n, int):
+        raise ValueError("入力は整数でなければなりません。")
+
+    # 入力が負の場合のエラー処理
+    if n < 0:
+        raise ValueError("入力は負の値ではありません。")
+
+    # 階乗の計算
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+
+    return result
+
+# 例外処理付きで階乗を計算する
+try:
+    num = int(input("階乗を計算したい数値を入力してください："))
+    print(f"{num}の階乗は{factorial(num)}です。")
+except ValueError as e:
+    print(f"エラー：{e}")
+
+```
+
+total duration:       2m42.0446815s
+load duration:        61.6795ms
+prompt eval count:    335 token(s)
+prompt eval duration: 3.0420573s
+prompt eval rate:     110.12 tokens/s
+eval count:           254 token(s)
+eval duration:        2m38.8528645s
+eval rate:            1.60 tokens/s

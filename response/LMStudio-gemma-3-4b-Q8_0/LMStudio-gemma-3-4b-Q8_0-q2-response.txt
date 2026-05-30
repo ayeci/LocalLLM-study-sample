@@ -1,0 +1,58 @@
+```python
+def factorial(n):
+  """
+  階乗を計算する関数（再帰なし）。
+
+  Args:
+    n: 階乗を計算する整数。
+
+  Returns:
+    nの階乗の値。
+    nが負の数の場合はValueErrorを発生させる。
+    nが整数でない場合はTypeErrorを発生させる。
+  """
+  try:
+    if not isinstance(n, int):
+      raise TypeError("入力は整数である必要があります。")
+    if n < 0:
+      raise ValueError("階乗は負の数に対して定義されていません。")
+    elif n == 0:
+      return 1
+    else:
+      result = 1
+      for i in range(1, n + 1):
+        result *= i
+      return result
+  except (TypeError, ValueError) as e:
+    raise e
+```
+
+# 例
+try:
+  print(factorial(5))  # 出力: 120
+  print(factorial(0))  # 出力: 1
+  print(factorial(-1)) # ValueError: 階乗は負の数に対して定義されていません。
+  print(factorial(3.14)) # TypeError: 入力は整数である必要があります。
+except (TypeError, ValueError) as e:
+  print(e)
+**コードの説明:**
+
+**関数の定義:** factorial(n) という名前の関数を定義します。
+**Docstring:** 関数の説明、引数、戻り値について記述したDocstringを追加しました。
+**例外処理:**
+try...except ブロックを使用して、エラーが発生した場合に適切に対応できるようにしています。
+isinstance(n, int) で入力が整数かどうかをチェックし、整数でない場合は TypeError を発生させます。
+n < 0 で入力が負の数かどうかをチェックし、負の数の場合は ValueError を発生させます。
+except (TypeError, ValueError) as e: で TypeError または ValueError が発生した場合に、エラーメッセージを表示します。
+**階乗の計算:**
+result = 1 で初期値を設定します。
+for i in range(1, n + 1): ループを使用して、1 から n までのすべての整数を掛け合わせます。
+result *= i で結果を更新します。
+**戻り値:** 計算された階乗の値を返します。
+**例:** 関数の使用例を示し、エラーが発生した場合の処理も示しています。
+**ポイント:**
+
+再帰を使用しないため、大きな数に対してスタックオーバーフローのリスクを回避できます。
+例外処理を追加することで、不正な入力に対する堅牢性を高めることができます。
+Docstring を記述することで、関数の使い方や引数、戻り値などを明確にすることができます。
+このコードは、階乗を計算するためのシンプルで効率的な方法を提供します。エラー処理も組み込まれているため、安心して使用できます。

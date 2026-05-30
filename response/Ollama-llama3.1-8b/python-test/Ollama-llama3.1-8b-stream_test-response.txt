@@ -1,0 +1,105 @@
+> py -3.12 .\stream_test.py
+============================================================
+[非ストリーミング] stream=False
+============================================================
+階乗の計算は、循環演算とアキュムレータを使用して実現できます。この方法では、結果が 32 ビット整数に収まりきるような大きな値に対しては正確性を保証できません。
+
+```python
+def factorial(n):
+    """
+    n の階乗を計算します。
+
+    Args:
+        n (int): 階乗の項数
+
+    Returns:
+        int: n の階乗
+
+    Raises:
+        ValueError: n が負の場合
+        TypeError: n が整数以外の場合
+    """
+
+    # 整数であることを確認
+    if not isinstance(n, int):
+        raise TypeError("n は整数でなければなりません。")
+
+    # 正の整数であることを確認
+    if n < 0:
+        raise ValueError("n は負でなければなりません。")
+
+    result = 1
+    for i in range(2, n + 1):
+        # まず、結果を上書きし、結果に i を掛けます。
+        result *= i
+
+    return result
+
+# example
+try:
+    print(factorial(5))  # 120
+except ValueError as e:
+    print(e)
+except TypeError as e:
+    print(e)
+```
+
+このコードは、`factorial` 関数が指定された `n` の階乗を計算し、それを返します。この関数には例外処理も実装されており、`n` が負の場合に `ValueError` を発生させ、`n` が整数でない場合に `TypeError` を発生させます。
+
+この解決策は再帰を使っていないため高速になります。ただし、階乗が非常に大きいときには、32ビット整数オーバーフローが発生する可能性があります。
+
+--- 結果 ---
+全体所要時間: 8.15秒
+生成tokens: 398
+eval_duration: 4.30秒
+tok/sec: 92.50
+※ 最初の1文字が表示されるまで全体所要時間ぶん待たされる
+
+============================================================
+[ストリーミング] stream=True
+============================================================
+階乗の計算は簡単な演算ですが、再帰的な実装であれば、Pythonなどでは最大深度が1024以下という制限があります。
+
+次のように記述します。
+
+```python
+import math
+
+def factorial(n):
+    """
+    n の階乗を計算する
+
+    Parameters:
+    n (int):階乗の数値
+
+    Returns:
+    int:階乗の結果
+
+    Raises:
+    ValueError:数値が負の場合
+    TypeError:入力値が整数でない場合
+    """
+
+    # 値の型を確認
+    if not isinstance(n, int):
+        raise TypeError("Input must be integer.")
+
+    # 値の範囲を確認
+    if n < 0:
+        raise ValueError("Input value is negative.")
+
+    return math.factorial(n)
+
+# テスト用のコード
+print(factorial(5))  # 120
+```
+
+この実装では、階乗の計算はmath.factorial関数を呼び出して実行します。この関数は再帰なしで階乗を計算します。
+
+--- 結果 ---
+全体所要時間: 4.81秒
+最初のトークンまで: 2.11秒 (TTFT)
+生成tokens (チャンク数): 233
+eval_count (公式): 236
+tok/sec: 90.26
+※ 1秒以内に最初のトークンが見え始める、体感的に速い

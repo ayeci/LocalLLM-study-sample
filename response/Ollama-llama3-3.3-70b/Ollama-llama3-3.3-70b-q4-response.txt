@@ -1,0 +1,23 @@
+### 1. **高品質テキスト生成の普及**
+
+2025年、生成AI業界では、高品質テキスト生成技術が大幅に進化する。Meta AIのLLaMAなどのモデルは、より自然で内容の豊かなテキストを生
+成し、コンテンツ作成やチャットボットでの応用が拡大する。
+
+### 2. **画像生成AIの多様化**
+
+2025年には、画像生成AIも進化し、Stable DiffusionやDALL-Eなどのモデルは、高解像度でリアルな画像を生成できるようになる。グラフィッ
+クデザイン、ゲーム開発、映画制作などでの利用が増えると予想される。
+
+### 3. **音声合成技術の向上**
+
+音声合成技術も大幅に進化し、GoogleのText-to-SpeechやAmazonのPollyなどのモデルは、非常に自然で人間によく似た音声を生成できるように
+なる。カスタマーサポート、オーディオブック、車載ナビなどでの応用が広がる見込みである。
+
+total duration:       2m39.2749532s
+load duration:        61.5376ms
+prompt eval count:    959 token(s)
+prompt eval duration: 3.1258183s
+prompt eval rate:     306.80 tokens/s
+eval count:           247 token(s)
+eval duration:        2m35.9783834s
+eval rate:            1.58 tokens/s
